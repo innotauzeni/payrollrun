@@ -35,7 +35,12 @@ class _LoaderState<T> extends State<Loader<T>> {
   Future<void> _reload() async {
     try {
       final data = await widget.load();
-      if (mounted) setState(() => (_data, _error) = (data, null));
+      if (mounted) {
+        setState(() {
+          _data = data;
+          _error = null;
+        });
+      }
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
     }
@@ -206,12 +211,20 @@ class _SheetFormState extends State<SheetForm> {
 
   Future<void> _send() async {
     if (!_form.currentState!.validate()) return;
-    setState(() => (_busy, _error) = (true, null));
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
     try {
       await widget.submit();
       if (mounted) Navigator.pop(context, true);
     } on ApiException catch (e) {
-      if (mounted) setState(() => (_busy, _error) = (false, e.message));
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _error = e.message;
+        });
+      }
     }
   }
 
@@ -233,7 +246,7 @@ class _SheetFormState extends State<SheetForm> {
       );
 }
 
-String? required(String? value) => (value ?? '').trim().isEmpty ? 'Required' : null;
+String? mustFill(String? value) => (value ?? '').trim().isEmpty ? 'Required' : null;
 
 /// A date chosen from the calendar.
 class DateField extends StatelessWidget {

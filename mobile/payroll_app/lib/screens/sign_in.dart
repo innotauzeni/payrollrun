@@ -30,7 +30,10 @@ class _SignInScreenState extends State<SignInScreen> {
 
   Future<void> _submit() async {
     if (_busy || !_form.currentState!.validate()) return;
-    setState(() => (_busy, _error) = (true, null));
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
     try {
       await widget.session.signIn(_server.text, _name.text, _password.text);
     } on ApiException catch (e) {
@@ -75,7 +78,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               decoration: const InputDecoration(labelText: 'Server address', hintText: 'payroll.yourcompany.com', prefixIcon: Icon(Icons.dns_outlined)),
                               keyboardType: TextInputType.url,
                               autocorrect: false,
-                              validator: required,
+                              validator: mustFill,
                             ),
                             const SizedBox(height: 14),
                             TextFormField(
@@ -85,7 +88,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               autocorrect: false,
                               textInputAction: TextInputAction.next,
                               autofillHints: const [AutofillHints.username],
-                              validator: required,
+                              validator: mustFill,
                             ),
                             const SizedBox(height: 14),
                             TextFormField(
@@ -103,7 +106,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               ),
                               autofillHints: const [AutofillHints.password],
                               onFieldSubmitted: (_) => _submit(),
-                              validator: required,
+                              validator: mustFill,
                             ),
                             const SizedBox(height: 20),
                             FilledButton(onPressed: _busy ? null : _submit, child: Text(_busy ? 'Signing in…' : 'Sign in')),
@@ -148,7 +151,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
   Future<void> _submit() async {
     if (_busy || !_form.currentState!.validate()) return;
-    setState(() => (_busy, _error) = (true, null));
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
     try {
       await widget.session.changePassword(_current.text, _next.text);
       if (mounted && !widget.forced) {
@@ -164,7 +170,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
   Widget _field(TextEditingController controller, String label, [String? Function(String?)? validator]) => Padding(
         padding: const EdgeInsets.only(bottom: 14),
-        child: TextFormField(controller: controller, obscureText: true, decoration: InputDecoration(labelText: label), validator: validator ?? required),
+        child: TextFormField(controller: controller, obscureText: true, decoration: InputDecoration(labelText: label), validator: validator ?? mustFill),
       );
 
   @override
@@ -180,7 +186,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             if (_error != null) ErrorCard(message: _error!),
             _field(_current, 'Current password'),
             _field(_next, 'New password'),
-            _field(_again, 'New password again', (v) => v == _next.text ? required(v) : 'The two passwords differ'),
+            _field(_again, 'New password again', (v) => v == _next.text ? mustFill(v) : 'The two passwords differ'),
             const Text('At least 10 characters, with upper and lower case letters, a digit and a symbol.'),
             const SizedBox(height: 20),
             FilledButton(onPressed: _busy ? null : _submit, child: const Text('Change password')),

@@ -64,7 +64,7 @@ class _RequestsScreenState extends State<RequestsScreen> {
           decoration: InputDecoration(labelText: label),
           keyboardType: number ? const TextInputType.numberWithOptions(decimal: true) : null,
           maxLines: lines,
-          validator: needed ? (v) => number && num.tryParse((v ?? '').trim()) == null ? 'Enter a number' : required(v) : null,
+          validator: needed ? (v) => number && num.tryParse((v ?? '').trim()) == null ? 'Enter a number' : mustFill(v) : null,
         );
     Widget choice(String label, String? value, Map<String, String> items, ValueChanged<String> pick) => DropdownButtonFormField<String>(
           initialValue: value,

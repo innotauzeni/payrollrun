@@ -158,6 +158,12 @@ The operator ticks further companies for a user (**Users > Other companies**), f
 * Approved, typed and sent days are not changed by working hours out again. Sending sets the run's units to the totals, replacing units already entered for those two earnings (the preview shows how much). An employee without a rate is left out and named.
 * Lateness and absence are reported only; nothing is deducted. Employees do not see timesheets in self-service. The import has not been tried against a real clocking machine's export.
 
+## Document numbering
+**Administration > Document numbering** sets the prefix, digits and next number for employees, payroll runs, payslips, loans, leave and requests; the operator, with no company chosen, sets billing invoices. Payslips are numbered when approved and keep their number. An employee number left empty is issued automatically.
+
+## Mobile app
+Flutter app for self-service and approvals: see [mobile/payroll_app/README.md](mobile/payroll_app/README.md).
+
 ## Not done yet
 * Off-cycle and reversal runs, password-protected payslip email, bank-specific file layouts, official return upload formats.
 * Year-to-date totals: bonus and pension limits are treated as unused. Annualised (cumulative) tax, gross-up and benefit valuation are not built.
