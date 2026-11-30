@@ -32,7 +32,7 @@ flutter analyze
 flutter test
 ```
 
-`test/live_test.dart` runs against a real API when `--dart-define=PAYROLL_URL=...` and the accounts it names are given; otherwise it is skipped.
+The tests use a stand-in server. The app has not yet been run against a real API, an emulator or a phone.
 
 ## Before publishing
 * Choose the application id (now `zw.co.payroll.payroll_app`), icon and signing key.
